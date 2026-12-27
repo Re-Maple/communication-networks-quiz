@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <meta name="description" content="现代通信网第 1、2 章的 16 道复习题。每题答案可单独展开。">
+  <title>第一、二章小测 · 现代通信网</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f6f1;
+      --white: #fffefa;
+      --ink: #192426;
+      --muted: #4e625f;
+      --border: #d9dfd8;
+      --green: #145344;
+      --tint: #e7f0e9;
+      --amber: #714524;
+      --amber-tint: #f8eedc;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+      line-height: 1.65;
+      scroll-padding-top: 90px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    button, a, summary { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 860px; margin-inline: auto; padding-inline: clamp(17px, 4vw, 36px); }
+    .hero { padding-block: clamp(29px, 7vw, 62px) clamp(22px, 4vw, 36px); }
+    .course {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 8px;
+      color: var(--green);
+      font-weight: 750;
+      font-size: 0.9rem;
+    }
+    .course::before { content: ""; width: 17px; height: 2px; background: var(--green); }
+    h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.5rem); letter-spacing: -.045em; line-height: 1.17; }
+    .intro { max-width: 39ch; margin: 13px 0 0; color: var(--muted); }
+    .nav-shell {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+    }
+    nav { display: flex; gap: 8px; padding-block: 8px; }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 5px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    nav a[aria-current="true"], nav a:hover { background: var(--tint); border-color: #abc8b9; }
+    main { padding-block: clamp(22px, 4vw, 40px) 48px; }
+    .chapter + .chapter { margin-top: 38px; }
+    .chapter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      column-gap: 15px;
+      row-gap: 5px;
+      margin-bottom: 10px;
+    }
+    h2 { margin: 0; font-size: clamp(1.38rem, 4vw, 1.8rem); letter-spacing: -.035em; }
+    .all-answers {
+      min-height: 44px;
+      padding: 4px 12px;
+      background: transparent;
+      color: var(--green);
+      border: 1px solid #abc8b9;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .all-answers:hover { background: var(--tint); }
+    .group { margin-top: 15px; }
+    h3 { font-size: .92rem; color: var(--muted); margin: 0 0 7px; }
+    ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    li {
+      display: grid;
+      grid-template-columns: 1.7rem minmax(0, 1fr);
+      gap: 9px;
+      padding: 13px clamp(12px, 3vw, 18px) 4px;
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .number {
+      display: grid;
+      place-items: center;
+      height: 1.65rem;
+      border-radius: 7px;
+      color: var(--green);
+      background: var(--tint);
+      font-weight: 750;
+      font-size: .86rem;
+    }
+    .question { margin: 0; }
+    .revisit {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--amber-tint);
+      color: var(--amber);
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    details { margin-top: 3px; }
+    summary {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      min-height: 44px;
+      width: fit-content;
+      color: var(--green);
+      font-size: .87rem;
+      font-weight: 750;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: "";
+      width: .42rem;
+      height: .42rem;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translateY(-2px);
+    }
+    details[open] summary::before { transform: rotate(225deg); }
+    .answer {
+      margin: 0 0 9px;
+      padding: 9px 11px;
+      border-left: 3px solid #84aa98;
+      background: var(--tint);
+      border-radius: 0 7px 7px 0;
+      overflow-wrap: anywhere;
+    }
+    code { font-size: .93em; }
+    @media (max-width: 450px) {
+      nav a { flex: 1; justify-content: center; padding-inline: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero wrap">
+    <p class="course">现代通信网</p>
+    <h1>第一、二章小测</h1>
+    <p class="intro">每章 8 题。先独立作答，再点开每题下方的答案。</p>
+  </header>
+  <div class="nav-shell">
+    <nav class="wrap" aria-label="选择章节">
+      <a href="#chapter-1">第一章 · 绪论</a>
+      <a href="#chapter-2">第二章 · 传送网</a>
+    </nav>
+  </div>
+  <main class="wrap">
+    <section id="chapter-1" class="chapter" aria-labelledby="title-1">
+      <header class="chapter-header">
+        <h2 id="title-1">第一章《绪论》</h2>
+        <button class="all-answers" type="button" hidden>展开本章答案</button>
+      </header>
+      <div class="group"><h3>填空题</h3><ol start="1">
+        <li><span class="number" aria-hidden="true">1</span><div>
+          <p id="q-1-1" class="question">从功能上看，直接向用户提供电话、数据等业务的是（　　）；提供传输通道的是（　　）；保障通信网正常运行的是（　　）。</p>
+          <details data-answer><summary aria-label="第 1 题答案">答案</summary><p class="answer"><strong>业务网、传送网、支撑网</strong>。</p></details>
+        </div></li>
+        <li><span class="number" aria-hidden="true">2</span><div>
+          <p id="q-1-2" class="question">第 N 层使用第（　　）层提供的服务，并向第（　　）层提供服务。同层对等实体之间按（　　）通信。</p>
+          <details data-answer><summary aria-label="第 2 题答案">答案</summary><p class="answer"><strong>N−1、N+1、协议</strong>。</p></details>
+        </div></li>
+        <li><span class="number" aria-hidden="true">3</span><div>
+          <p id="q-1-3" class="question">协议的三个要素是（　　）、（　　）、（　　）。其中，规定“报文长什么样”的是（　　）。</p>
+          <details data-answer><summary aria-label="第 3 题答案">答案</summary><p class="answer"><strong>语法、语义、时序</strong>。规定报文格式的是<strong>语法</strong>。</p></details>
+        </div></li>
+      </ol></div>
+      <div class="group"><h3>判断题</h3><ol start="4">
+        <li><span class="number" aria-hidden="true">4</span><div>
+          <p id="q-1-4" class="question">静态时分复用中，某个用户暂时没有数据时，同一链路上的其他用户可以自动使用它的固定时隙。（　　）</p>
+          <details data-answer><summary aria-label="第 4 题答案">答案</summary><p class="answer"><strong>错</strong>。固定时隙在该用户空闲时仍保留。</p></details>
+        </div></li>
+        <li><span class="number" aria-hidden="true">5</span><div>
+          <p id="q-1-5" class="question">无连接的数据报网络中，同一条消息拆成的多个分组也可能沿相同路径到达。（　　）</p>
+          <details data-answer><summary aria-label="第 5 题答案">答案</summary><p class="answer"><strong>对</strong>。各分组独立查表，查到的下一跳可以相同。</p></details>
+        </div></li>
+        <li><span class="number" aria-hidden="true">6</span><div>
+          <p id="q-1-6" class="question">虚电路和电路交换都要先建连，所以虚电路也必须独占沿途的传输资源。（　　）</p>
+          <details data-answer><summary aria-label="第 6 题答案">答案</summary><p class="answer"><strong>错</strong>。虚电路建连时确定逻辑路径，多条虚电路可以共享链路带宽。</p></details>
+        </div></li>
+      </ol></div>
+      <div class="group"><h3>简答和计算</h3><ol start="7">
+        <li><span class="number" aria-hidden="true">7</span><div>
+          <p id="q-1-7" class="question">A 给 B 发文件。网络<strong>先确定一条逻辑路径</strong>，同一连接的分组都沿这条路径转发，<strong>沿途链路还可以传送其他连接的分组</strong>。这是什么交换方式？哪一句体现了面向连接？</p>
+          <details data-answer><summary aria-label="第 7 题答案">答案</summary><p class="answer"><strong>虚电路分组交换</strong>。“先确定一条逻辑路径，之后该连接的分组沿此路径转发”体现面向连接。</p></details>
+        </div></li>
+        <li><span class="number" aria-hidden="true">8</span><div>
+          <p id="q-1-8" class="question">链路速率是 <strong>8 Mb/s</strong>，要发送一帧 <strong>1000 B</strong> 的数据，单程传播时延是 <strong>3 ms</strong>。求<strong>发送时延</strong>，以及从开始发送到最后一个比特到达的<strong>总时延</strong>。忽略其他时延。<strong>〔明天再看〕</strong></p>
+          <details data-answer><summary aria-label="第 8 题答案">答案</summary><p class="answer">发送时延为 <code>1000 × 8 ÷ (8 × 10⁶) = 0.001 s = 1 ms</code>。加上传播时延，总时延为 <strong>4 ms</strong>。</p></details>
+        </div></li>
+      </ol></div>
+    </section>
+    <section id="chapter-2" class="chapter" aria-labelledby="title-2">
+      <header class="chapter-header">
+        <h2 id="title-2">第二章《传送网》</h2>
+        <button class="all-answers" type="button" hidden>展开本章答案</button>
+      </header>
+      <div class="group"><h3>填空题</h3><ol start="1">
+        <li><span class="number" aria-hidden="true">1</span><div>
+          <p id="q-2-1" class="question">同一根光纤上，不同业务用不同波长来区分，这叫（　　）复用；用不同时间片来区分，这叫（　　）复用。</p>
+          <details data-answer><summary aria-label="第 1 题答案">答案</summary><p class="answer"><strong>波分复用 WDM、时分复用 TDM</strong>。</p></details>
+        </div></li>
+        <li><span class="number" aria-hidden="true">2</span><div>
+          <p id="q-2-2" class="question">STM-N 帧里，用于帧同步、误码监测和维护的是（　　）；用于指明虚容器起始位置的是（　　）；承载业务数据的是（　　）。</p>
+          <details data-answer><summary aria-label="第 2 题答案">答案</summary><p class="answer"><strong>段开销 SOH、管理单元指针 AU-PTR、信息净负荷区</strong>。</p></details>
+        </div></li>
+        <li><span class="number" aria-hidden="true">3</span><div>
+          <p id="q-2-3" class="question">一条 SDH 线路经过中间站，该站要取下给本站的几路 E1，再插入本站的新业务，其余业务继续传送。应使用（　　）。如果只是长距离传输后信号需要再生，应使用（　　）。</p>
+          <details data-answer><summary aria-label="第 3 题答案">答案</summary><p class="answer"><strong>分插复用器 ADM、再生中继器 REG</strong>。</p></details>
+        </div></li>
+      </ol></div>
+      <div class="group"><h3>判断题</h3><ol start="4">
+        <li><span class="number" aria-hidden="true">4</span><div>
+          <p id="q-2-4" class="question">PDH 是准同步数字体系，各支路时钟可能有小偏差；从高次群取出低速支路时，通常要逐级分接。（　　）</p>
+          <details data-answer><summary aria-label="第 4 题答案">答案</summary><p class="answer"><strong>对</strong>。这是 PDH 和 SDH 对比时常考的一点。</p></details>
+        </div></li>
+        <li><span class="number" aria-hidden="true">5</span><div>
+          <p id="q-2-5" class="question">传统 MSTP 在 SDH 基础上增加了以太网等业务的接入和适配能力，线路侧仍可以用 STM-N 帧传送。（　　）</p>
+          <details data-answer><summary aria-label="第 5 题答案">答案</summary><p class="answer"><strong>对</strong>。MSTP 扩展了业务接入和处理，沿用 SDH 传送能力。</p></details>
+        </div></li>
+        <li><span class="number" aria-hidden="true">6</span><div>
+          <p id="q-2-6" class="question">PTN 可以预先建立分组传送路径，所以每项业务都要独占沿途链路的固定带宽。（　　）</p>
+          <details data-answer><summary aria-label="第 6 题答案">答案</summary><p class="answer"><strong>错</strong>。PTN 的路径可以预先建立，多路业务仍可通过<strong>统计复用</strong>共享带宽。</p></details>
+        </div></li>
+      </ol></div>
+      <div class="group"><h3>简答和计算</h3><ol start="7">
+        <li><span class="number" aria-hidden="true">7</span><div>
+          <p id="q-2-7" class="question">说出支路信号进入 STM-N 的<strong>三个步骤</strong>，每一步各写一句作用。</p>
+          <details data-answer><summary aria-label="第 7 题答案">答案</summary><p class="answer"><strong>映射 → 定位 → 复用</strong>。映射把支路信号装入相应的虚容器；定位用指针指出虚容器的位置；复用把多个低阶单元组合成高阶结构。</p></details>
+        </div></li>
+        <li><span class="number" aria-hidden="true">8</span><div>
+          <p id="q-2-8" class="question">已知 STM-1 每帧 <strong>9 行 × 270 列</strong>，每格 1 字节，每秒 <strong>8000 帧</strong>。求 <strong>STM-4 的线路速率</strong>。如果题图中 STM-1 的 E1 复用路径是 <strong>×3、×7、×3</strong>，那么 STM-4 全部按这种方式复用，一共能装多少路 E1？</p>
+          <details data-answer><summary aria-label="第 8 题答案">答案</summary><p class="answer">STM-1 的速率是 <code>9 × 270 × 8 × 8000 = 155,520,000 bit/s = 155.52 Mb/s</code>，所以 STM-4 的速率为 <strong>622.08 Mb/s</strong>。E1 支路数为 <code>3 × 7 × 3 × 4 = 252</code> 路。</p></details>
+        </div></li>
+      </ol></div>
+    </section>
+  </main>
+  <script>
+    const chapterLinks = document.querySelectorAll('nav a');
+    function markChapter() {
+      const id = location.hash || '#chapter-1';
+      for (const link of chapterLinks) {
+        if (link.hash === id) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    addEventListener('hashchange', markChapter);
+    markChapter();
+
+    for (const chapter of document.querySelectorAll('.chapter')) {
+      const button = chapter.querySelector('.all-answers');
+      const answers = [...chapter.querySelectorAll('details')];
+      function updateButton() {
+        button.textContent = answers.every(answer => answer.open)
+          ? '收起本章答案' : '展开本章答案';
+      }
+      button.addEventListener('click', () => {
+        const open = !answers.every(answer => answer.open);
+        for (const answer of answers) answer.open = open;
+        updateButton();
+      });
+      for (const answer of answers) answer.addEventListener('toggle', updateButton);
+      button.hidden = false;
+    }
+  </script>
+</body>
+</html>
