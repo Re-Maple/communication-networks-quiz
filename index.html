@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f6f1">
-  <meta name="description" content="现代通信网第 1、2 章的 16 道复习题。每题答案可单独展开。">
-  <title>第一、二章小测 · 现代通信网</title>
+  <meta name="description" content="现代通信网前三章的复习小测、课件例题与笔记。答案可单独展开。">
+  <title>第一至三章复习 · 现代通信网</title>
   <style>
     :root {
       color-scheme: light;
@@ -90,8 +90,8 @@
     .all-answers:hover { background: var(--tint); }
     .group { margin-top: 15px; }
     h3 { font-size: .92rem; color: var(--muted); margin: 0 0 7px; }
-    ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-    li {
+    .group > ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .group > ol > li {
       display: grid;
       grid-template-columns: 1.7rem minmax(0, 1fr);
       gap: 9px;
@@ -153,21 +153,47 @@
       overflow-wrap: anywhere;
     }
     code { font-size: .93em; }
+    .review-items { display: grid; gap: 10px; }
+    .review-item {
+      min-width: 0;
+      padding: 13px clamp(12px, 3vw, 18px);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-wrap: anywhere;
+    }
+    .review-item h4 { font-size: 1rem; margin: 0 0 8px; }
+    .review-item p, .review-item ul, .review-item ol { margin-block: 0 8px; }
+    .review-item ul, .review-item ol { padding-inline-start: 1.4em; }
+    .review-item li + li { margin-top: 3px; }
+    .review-item li > ol { margin-top: 4px; }
+    .review-item .answer { margin-bottom: 0; }
+    .review-item .answer > :last-child, .review-item > :last-child { margin-bottom: 0; }
+    .review-item table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+    .review-item th, .review-item td {
+      padding: 4px 6px;
+      text-align: left;
+      border-bottom: 1px solid #abc8b9;
+    }
     @media (max-width: 450px) {
-      nav a { flex: 1; justify-content: center; padding-inline: 7px; }
+      nav a { flex: 1; justify-content: center; text-align: center; padding-inline: 4px; font-size: .82rem; }
+    }
+    @media (max-width: 375px) {
+      .nav-topic { display: none; }
     }
   </style>
 </head>
 <body>
   <header class="hero wrap">
     <p class="course">现代通信网</p>
-    <h1>第一、二章小测</h1>
-    <p class="intro">每章 8 题。先独立作答，再点开每题下方的答案。</p>
+    <h1>第一至三章复习</h1>
+    <p class="intro">按章节看小测、例题和笔记。先独立作答，再展开答案。</p>
   </header>
   <div class="nav-shell">
     <nav class="wrap" aria-label="选择章节">
-      <a href="#chapter-1">第一章 · 绪论</a>
-      <a href="#chapter-2">第二章 · 传送网</a>
+      <a href="#chapter-1"><span>第一章<span class="nav-topic"> · 绪论</span></span></a>
+      <a href="#chapter-2"><span>第二章<span class="nav-topic"> · 传送网</span></span></a>
+      <a href="#chapter-3"><span>第三章<span class="nav-topic"> · 分组</span></span></a>
     </nav>
   </div>
   <main class="wrap">
@@ -214,6 +240,41 @@
           <details data-answer><summary aria-label="第 8 题答案">答案</summary><p class="answer">发送时延为 <code>1000 × 8 ÷ (8 × 10⁶) = 0.001 s = 1 ms</code>。加上传播时延，总时延为 <strong>4 ms</strong>。</p></details>
         </div></li>
       </ol></div>
+      <div class="group">
+        <h3>补充例题</h3>
+        <div class="review-items">
+          <article class="review-item">
+            <h4>例题 1｜发送时延与传播时延</h4>
+            <p><strong>出处</strong>为原 PPT 第 <strong>65</strong> 页、合订版课件第 <strong>69</strong> 页。</p>
+            <p>一段链路上传输一个 <strong>10 MB</strong> 的数据包，链路带宽为 <strong>10 Mb/s</strong>，信号传播速度为 <strong>200000 km/s</strong>，链路长度为 <strong>1000 km</strong>。忽略其他时延，从开始发送到最后一个比特到达，大约需要多久？</p>
+            <details data-answer>
+              <summary aria-label="例题 1｜发送时延与传播时延的答案">查看答案</summary>
+              <div class="answer">
+                <ol>
+                <li><strong>发送时延</strong>为数据量除以链路速率。按本题单位，<code>10 MB = 80 Mbit</code>，所以 <code>80 Mbit ÷ 10 Mb/s = 8 s</code>。</li>
+                <li><strong>传播时延</strong>为链路长度除以信号传播速度，即 <code>1000 km ÷ 200000 km/s = 0.005 s = 5 ms</code>。</li>
+                <li><strong>总时延</strong>为 <code>8 s + 0.005 s = 8.005 s</code>。</li>
+                </ol>
+                <p>最后一个比特在开始后第 8 秒被送上链路，再传播 5 毫秒到达。</p>
+              </div>
+            </details>
+          </article>
+          <article class="review-item">
+            <h4>例题 2｜电路交换与分组交换的时延</h4>
+            <p><strong>出处</strong>为原 PPT 第 <strong>66</strong> 页、合订版第 <strong>70</strong> 页。A 经两台交换机向 B 发送 <code>M</code> bit，每段速率为 <code>C</code>，电路建连用时 <code>t₀</code>，分组长 <code>p</code> bit。假设等长分组，忽略首部、排队和传播时延。</p>
+            <details data-answer>
+              <summary aria-label="例题 2｜电路交换与分组交换的时延的答案">查看答案</summary>
+              <div class="answer">
+                <ul>
+                <li><strong>电路交换</strong>用时 <code>t₀ + M/C</code>。</li>
+                <li><strong>分组交换</strong>用时 <code>M/C + 2p/C</code>。A 发完时，最后一个分组刚到交换机 1，还要经过两台交换机各发送一次，每次用时 <code>p/C</code>。</li>
+                <li>比较 <code>t₀</code> 和 <code>2p/C</code>，哪项小，哪种交换方式就更快。</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
     </section>
     <section id="chapter-2" class="chapter" aria-labelledby="title-2">
       <header class="chapter-header">
@@ -258,6 +319,149 @@
           <details data-answer><summary aria-label="第 8 题答案">答案</summary><p class="answer">STM-1 的速率是 <code>9 × 270 × 8 × 8000 = 155,520,000 bit/s = 155.52 Mb/s</code>，所以 STM-4 的速率为 <strong>622.08 Mb/s</strong>。E1 支路数为 <code>3 × 7 × 3 × 4 = 252</code> 路。</p></details>
         </div></li>
       </ol></div>
+    </section>
+    <section id="chapter-3" class="chapter" aria-labelledby="title-3">
+      <header class="chapter-header">
+        <h2 id="title-3">第三章《分组交换原理》</h2>
+        <button class="all-answers" type="button" hidden>展开本章答案</button>
+      </header>
+      <div class="group">
+        <h3>例题与笔记</h3>
+        <div class="review-items">
+          <article class="review-item">
+            <h4>三种帧定界方法</h4>
+            <p><strong>出处</strong>为原 PPT 第 <strong>4–6</strong> 页、合订版第 <strong>204–206</strong> 页。</p>
+            <ul>
+            <li><strong>基于字符</strong>。用 <code>FLAG</code> 标出帧边界，数据中的 <code>FLAG</code> 或 <code>DLE</code> 前面加一个 <code>DLE</code>。</li>
+            <li><strong>基于比特</strong>。用 <code>01111110</code> 标出帧边界，帧内每连续五个 <code>1</code> 就插入一个 <code>0</code>，接收端删掉插入的 <code>0</code>。</li>
+            <li><strong>基于 CRC（以 ATM 为例）</strong>。<ol>
+            <li>用候选位置的前 4 个字节算校验码，和第 5 个字节对得上，就把这里当作候选帧头。</li>
+            <li>ATM 信元固定长 53 字节，从候选帧头的起点往后数 53 字节，再校验下一个候选帧头。</li>
+            <li>连续几个预期位置都能校验通过，接收端才确认帧边界。</li>
+            </ol>
+            </li>
+            </ul>
+          </article>
+          <article class="review-item">
+            <h4>停等协议｜公式与例题</h4>
+            <p>停等利用率公式为 <code>U ≤ (L/B) / (L/B + 2D) = L / (2BD + L)</code>。<code>L</code> 是帧长（bit），<code>B</code> 是链路速率（bit/s），<code>D</code> 是单程传播时延（s）。</p>
+            <p><strong>例题</strong>。链路速率 <strong>8 Mb/s</strong>，帧长 <strong>1000 B</strong>，单程传播时延 <strong>3 ms</strong>。采用停等协议，忽略 ACK 发送时延和处理时延，求利用率。</p>
+            <details data-answer>
+              <summary aria-label="停等协议｜公式与例题的答案">查看答案</summary>
+              <div class="answer">
+                <p>发送一帧用 <code>1000 × 8 ÷ (8 × 10⁶) = 1 ms</code>。一轮等到 ACK 返回共用 <code>1 + 2 × 3 = 7 ms</code>，利用率为 <strong><code>1/7 ≈ 14.3%</code></strong>。</p>
+              </div>
+            </details>
+          </article>
+          <article class="review-item">
+            <h4>滑动窗口例题 1｜收到 ACK 后怎么移动</h4>
+            <p><strong>合订版 PPT 第 216 页</strong>（原第 16 页）。序号为 4 bit，窗口大小为 6，已发 3、4、5、6，收到 <code>ACK(5)</code>。</p>
+            <details data-answer>
+              <summary aria-label="滑动窗口例题 1｜收到 ACK 后怎么移动的答案">查看答案</summary>
+              <div class="answer">
+                <p><code>ACK(5)</code> 确认到 4，窗口滑到 <strong>5–10</strong>。<strong>3、4</strong> 已确认，<strong>5、6</strong> 已发未确认，<strong>7–10</strong> 还能发，<strong>11–15、0–2</strong> 暂不能发。4 bit 有 <strong>16 个序号（0–15）</strong>。</p>
+              </div>
+            </details>
+          </article>
+          <article class="review-item">
+            <h4>滑动窗口例题 2｜利用率与实际速率</h4>
+            <p><strong>合订版 PPT 第 217 页</strong>（原第 17 页）。发一帧要 8 ms，往返传播要 480 ms，比较窗口 <code>W=60</code>、<code>W=7</code> 和停等 <code>W=1</code>。</p>
+            <details data-answer>
+              <summary aria-label="滑动窗口例题 2｜利用率与实际速率的答案">查看答案</summary>
+              <div class="answer">
+                <p>第一帧的 ACK 在 <strong>488 ms</strong> 后返回。按题目的简化条件，利用率为 <code>8W ÷ 488</code>（最多 100%），本题的实际帧速率为 <code>W ÷ 0.488</code>。</p>
+                <table>
+                <thead>
+                <tr>
+                <th>窗口</th>
+                <th style="text-align: right;">利用率</th>
+                <th style="text-align: right;">实际帧速率</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>60</td>
+                <td style="text-align: right;">98.36%</td>
+                <td style="text-align: right;">122.95 帧/秒</td>
+                </tr>
+                <tr>
+                <td>7</td>
+                <td style="text-align: right;">11.48%</td>
+                <td style="text-align: right;">14.34 帧/秒</td>
+                </tr>
+                <tr>
+                <td>1（停等）</td>
+                <td style="text-align: right;">1.64%</td>
+                <td style="text-align: right;">2.05 帧/秒</td>
+                </tr>
+                </tbody>
+                </table>
+                <p>要求 <strong>bit/s</strong> 时，用帧速率乘每帧的比特数，或用 <strong>利用率 × 链路速率</strong>。</p>
+              </div>
+            </details>
+          </article>
+          <article class="review-item">
+            <h4>IP 校验和例题｜判断是否通过</h4>
+            <p><strong>算法</strong>。按 16 位相加，高位进位加回最低位，最后取反。</p>
+            <p>收到的 IPv4 首部中，校验和字段为 <strong><code>8C1E</code></strong>，其余字段按 16 位做回卷加法得到 <strong><code>73E0</code></strong>。问该首部能否通过校验？</p>
+            <details data-answer>
+              <summary aria-label="IP 校验和例题｜判断是否通过的答案">查看答案</summary>
+              <div class="answer">
+                <ul>
+                <li><strong>重新算再比较</strong>。<code>FFFF − 73E0 = 8C1F</code>，与收到的 <code>8C1E</code> 不同。</li>
+                <li><strong>直接把校验和加进去</strong>。<code>73E0 + 8C1E = FFFE</code>，结果不等于 <code>FFFF</code>。</li>
+                </ul>
+                <p>两种解法都得出 <strong>校验失败</strong>。</p>
+              </div>
+            </details>
+          </article>
+          <article class="review-item">
+            <h4>CRC 例题｜发送时求余数，接收时验错</h4>
+            <p><strong>算法</strong>。把生成串对齐当前最左边的 <code>1</code> 做异或，直到剩余位数比生成串短。生成串长 <code>k+1</code> 位，余数写成 <code>k</code> 位。</p>
+            <ul>
+            <li><strong>发送题</strong>。原数据是 <code>1001</code>，生成串是 <code>1011</code>，求实际发送的序列。</li>
+            <li><strong>验错题</strong>。收到整串 <code>1101010011</code>，生成串是 <code>10011</code>，判断有没有检出差错。</li>
+            </ul>
+            <details data-answer>
+              <summary aria-label="CRC 例题｜发送时求余数，接收时验错的答案">查看答案</summary>
+              <div class="answer">
+                <ul>
+                <li><strong>发送时</strong>先补 3 个 <code>0</code>，用 <code>1001000</code> 除以 <code>1011</code> 得余数 <strong><code>110</code></strong>，接到原数据后，实际发送 <strong><code>1001110</code></strong>。</li>
+                <li><strong>检测时</strong>直接用收到的 <code>1101010011</code> 除以 <code>10011</code>，余数是 <strong><code>0011</code></strong>，所以<strong>检出了差错</strong>。余数全 <code>0</code> 表示未检出差错。</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+          <article class="review-item">
+            <h4>LS 链路状态｜Dijkstra 例题</h4>
+            <p><strong>教材第 89 页起，合订版 PPT 第 247–257 页</strong>。从起点 A 初始化距离。每轮选一个尚未确定、<strong>从 A 出发的总代价最小</strong>的节点，再用它更新邻居。候选代价等于到这个节点的代价加上下一条边的代价。候选值更小时，同时更新<strong>距离和前驱</strong>。</p>
+            <p><strong>例题</strong>。合订版 PPT 第 <strong>248–256</strong> 页。从 A 出发，直连 C 的代价为 5。先确定 D，再确定 E，最后求 A 到 C 的最短路径。</p>
+            <details data-answer>
+              <summary aria-label="LS 链路状态｜Dijkstra 例题的答案">查看答案</summary>
+              <div class="answer">
+                <p>经 D 到 C 的代价为 <code>1+3=4</code>。到 E 的代价为 <code>1+1=2</code>，再走到 C 的代价为 <code>2+1=3</code>。沿前驱倒推得到 <strong>A → D → E → C，总代价 3</strong>。用数组逐轮扫描选点的朴素实现是 <strong>O(n²)</strong>。</p>
+              </div>
+            </details>
+          </article>
+          <article class="review-item">
+            <h4>DV 距离向量｜怎么计算和怎么考</h4>
+            <p><strong>教材第 91 页起，合订版 PPT 第 259–271 页</strong>。每个节点和直接相连的邻居交换自己到各目的地的代价，用 Bellman–Ford 更新路由表。</p>
+            <ul>
+            <li><strong>初始化</strong>。到自己为 0，直连邻居填链路代价，其余先填 ∞。</li>
+            <li><strong>更新</strong>。对一个目的地 X，逐个邻居算 <code>经邻居的代价 = 本节点到该邻居的链路代价 + 该邻居通告的到 X 的代价</code>。取其中最小值，对应的邻居就是<strong>下一跳</strong>。学习到的新距离可以继续通告给邻居，直到各节点的距离都稳定。</li>
+            <li><strong>考试</strong>。会用题目指定的那一轮邻居向量更新，写出<strong>目的地、代价、下一跳</strong>。旧卷应用第 1 题用 RIP 考过路由表更新。RIP 按跳数计，收到邻居通告后先加 1，16 表示不可达。新路线更短就更新。原下一跳就是这个通告邻居时，要用它的新通告更新这条路线，即使距离变大。</li>
+            </ul>
+            <p><strong>例题</strong>。合订版 PPT 第 <strong>267</strong> 页，A 到 B 的代价是 2，到 C 的代价是 7。B、C 通告自己到 D 的代价分别是 3、1。问 A 到 D 的新代价与下一跳。</p>
+            <details data-answer>
+              <summary aria-label="DV 距离向量｜怎么计算和怎么考的答案">查看答案</summary>
+              <div class="answer">
+                <p>经 B 是 <code>2+3=5</code>，经 C 是 <code>7+1=8</code>，所以这一轮填 <strong>到 D 的代价 5，下一跳 B</strong>。下一轮 B 通告到 D 的代价变成 2，A 经 B 的代价更新为 <strong>4</strong>，下一跳仍是 <strong>B</strong>（合订版 PPT 第 <strong>269</strong> 页）。</p>
+                <p><strong>RIP 变式</strong>。原来经 C 到某网是 2 跳，现在 C 通告它自己到该网是 3 跳。原路线的下一跳是 C，所以把经 C 的距离更新为 <strong>3+1=4 跳</strong>（合订版 PPT 第 <strong>559–560</strong> 页）。</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
   <script>
