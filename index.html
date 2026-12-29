@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f6f1">
-  <meta name="description" content="现代通信网前三章的复习小测、课件例题与笔记。答案可单独展开。">
-  <title>第一至三章复习 · 现代通信网</title>
+  <meta name="description" content="现代通信网第一至四章的复习小测、课件例题与笔记。答案可单独展开。">
+  <title>第一至四章复习 · 现代通信网</title>
   <style>
     :root {
       color-scheme: light;
@@ -175,10 +175,12 @@
       text-align: left;
       border-bottom: 1px solid #abc8b9;
     }
-    @media (max-width: 450px) {
+    .review-diagram { margin: 8px 0 0; }
+    .review-diagram img { display: block; max-width: 100%; height: auto; border-radius: 7px; }
+    .review-diagram figcaption { margin-top: 4px; font-size: .85rem; color: var(--muted); }
+    .review-diagram a { color: var(--green); }
+    @media (max-width: 540px) {
       nav a { flex: 1; justify-content: center; text-align: center; padding-inline: 4px; font-size: .82rem; }
-    }
-    @media (max-width: 375px) {
       .nav-topic { display: none; }
     }
   </style>
@@ -186,7 +188,7 @@
 <body>
   <header class="hero wrap">
     <p class="course">现代通信网</p>
-    <h1>第一至三章复习</h1>
+    <h1>第一至四章复习</h1>
     <p class="intro">按章节看小测、例题和笔记。先独立作答，再展开答案。</p>
   </header>
   <div class="nav-shell">
@@ -194,6 +196,7 @@
       <a href="#chapter-1"><span>第一章<span class="nav-topic"> · 绪论</span></span></a>
       <a href="#chapter-2"><span>第二章<span class="nav-topic"> · 传送网</span></span></a>
       <a href="#chapter-3"><span>第三章<span class="nav-topic"> · 分组</span></span></a>
+      <a href="#chapter-4"><span>第四章<span class="nav-topic"> · 以太网</span></span></a>
     </nav>
   </div>
   <main class="wrap">
@@ -459,6 +462,80 @@
                 <p><strong>RIP 变式</strong>。原来经 C 到某网是 2 跳，现在 C 通告它自己到该网是 3 跳。原路线的下一跳是 C，所以把经 C 的距离更新为 <strong>3+1=4 跳</strong>（合订版 PPT 第 <strong>559–560</strong> 页）。</p>
               </div>
             </details>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="chapter-4" class="chapter" aria-labelledby="title-4">
+      <header class="chapter-header">
+        <h2 id="title-4">第四章《以太网》</h2>
+        <button class="all-answers" type="button" hidden>展开本章答案</button>
+      </header>
+      <div class="group">
+        <h3>旧卷例题</h3>
+        <div class="review-items">
+          <article class="review-item">
+            <h4>简答第 2 题｜CSMA/CD 最短帧长</h4>
+            <p>链路速率为 <strong>100 Mb/s</strong>，最远两站相距 <strong>2 km</strong>，信号传播速度为 <strong>400 km/ms</strong>。忽略设备处理时延，求能保证检测到碰撞的理论最短帧长。</p>
+            <details data-answer>
+              <summary aria-label="CSMA/CD 最短帧长的答案">查看答案</summary>
+              <div class="answer">
+                <p>发送端要在帧发完前检测到最坏情况下的碰撞，所以发送时延至少等于往返传播时延。</p>
+                <ol>
+                  <li>单程传播时延 <code>τ = d/v = 2/400 ms = 5 μs</code>。</li>
+                  <li>往返传播时延 <code>2τ = 10 μs</code>。</li>
+                  <li>最短帧长 <code>Lₘᵢₙ = R × 2τ = 100 × 10⁶ × 10 × 10⁻⁶ = 1000 bit</code>，即 <strong>125 B</strong>。</li>
+                </ol>
+                <p>原题在排序版试卷第 <strong>3</strong> 页。同类练习见合订版 PPT 第 <strong>387</strong> 页。</p>
+              </div>
+            </details>
+          </article>
+          <article class="review-item">
+            <h4>应用第 2 题｜网桥自学习与转发</h4>
+            <p>三台网桥的转发表最初为空。依次发送 <code>H1→H6</code>、<code>H2→H5</code>、<code>H4→H1</code>、<code>H5→H4</code>、<code>H7→H4</code>，填写每台网桥的「登记、转发、丢弃、收不到」四栏。</p>
+            <ul>
+              <li>B1 的 1 号口接 H1、H2。B1 的 2 号口与 B2 的 1 号口同网段，这个网段还有 H3。</li>
+              <li>B2 的 2 号口接 H4、H5，B2 的 3 号口连 B3 的 1 号口。</li>
+              <li>B3 的 2 号口接 H6、H7。</li>
+            </ul>
+            <details data-answer>
+              <summary aria-label="网桥自学习与转发的答案">查看图解答案</summary>
+              <div class="answer">
+                <p>每帧沿图走一遍。没收到就勾「收不到」。收到就先登记源 MAC 和入端口，再查目的 MAC。查不到就向其他端口泛洪，出入口不同就定向转发，出入口相同就丢弃。</p>
+                <p>第 ④ 轮 <code>H5→H4</code>，B2 先登记 <code>MAC5 → 2</code>，再查到目的也在 2 号口，所以同时填「登记」和「丢弃」。H4 在同一网段直接收到原帧。</p>
+                <figure class="review-diagram">
+                  <img src="bridge-forwarding.png" width="1700" height="1050" loading="lazy" alt="三台网桥的拓扑，以及五轮发送对应的登记、转发、丢弃和收不到答题表">
+                  <figcaption><a href="bridge-forwarding.png">打开网桥答题图原图</a></figcaption>
+                </figure>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+      <div class="group">
+        <h3>简答速记</h3>
+        <div class="review-items">
+          <article class="review-item">
+            <h4>冲突域与广播域</h4>
+            <p><strong>冲突域</strong>看「谁一起发会撞」。半双工下，共用 Hub 的设备处于同一冲突域。交换机把各端口连接的网段隔开。</p>
+            <p><strong>广播域</strong>看「一条广播谁能收到」。广播可以经过同一 VLAN 中的多个交换机，遇到路由器或 VLAN 边界就停。</p>
+          </article>
+          <article class="review-item">
+            <h4>交换式以太网</h4>
+            <ul>
+              <li><strong>优点</strong>。各端口独享链路带宽，隔离冲突域，支持全双工和多对主机并行通信。共享式以太网用 Hub，各站共用带宽。</li>
+              <li><strong>典型设备</strong>。网桥和二层以太网交换机。交换机相当于多端口网桥。</li>
+              <li><strong>转发规则</strong>。先按源 MAC 登记入端口，再查目的 MAC。已知且异口就转发，已知且同口就过滤。目的未知或收到广播帧，就向同一 VLAN 内除入端口外的其他端口泛洪。</li>
+            </ul>
+          </article>
+          <article class="review-item">
+            <h4>VLAN（虚拟局域网）</h4>
+            <p><strong>作用</strong>。缩小广播域、实现二层隔离、方便用户管理。</p>
+            <p><strong>广播规则</strong>。一个 VLAN 就是一个二层广播域。图中 H1 发广播，同在 VLAN 10 的 H6 能收到，VLAN 20 的 H4 收不到。不同 VLAN 之间的通信需要路由器或三层交换机转发。</p>
+            <figure class="review-diagram">
+              <img src="vlan-broadcast.png" width="1280" height="670" loading="lazy" alt="H1 发出的 VLAN 10 广播经 B1、B2、B3 到达 H6，VLAN 20 的 H4 收不到">
+              <figcaption><a href="vlan-broadcast.png">打开 VLAN 示意图原图</a></figcaption>
+            </figure>
           </article>
         </div>
       </div>
