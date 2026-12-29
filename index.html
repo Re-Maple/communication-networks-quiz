@@ -278,6 +278,29 @@
           </article>
         </div>
       </div>
+      <div class="group" id="sdn-exam">
+        <h3>旧卷应用第 4 题</h3>
+        <div class="review-items">
+          <article class="review-item">
+            <h4>SDN 与 OpenFlow</h4>
+            <p>旧卷排序版第 <strong>8–9</strong> 页。SDN 概念见合订版 PPT 第 <strong>155</strong> 页。</p>
+            <p><strong>第 1 问</strong>。说明 SDN 有哪些特征。</p>
+            <p><strong>第 2 问</strong>。H1（<code>200.3.5.7</code>）给 H2（<code>200.3.5.10</code>）发 IP 包。根据流表写出依次经过的交换机。</p>
+            <figure class="review-diagram">
+              <img src="sdn-topology.png" width="1440" height="680" loading="lazy" alt="旧卷 SDN 题的拓扑。H1 接 S1，H2 接 S6，S2 至 S5 连接中间链路，各交换机的端口已标出。">
+              <figcaption><a href="sdn-flow-table.html#trace-title">打开第 2 问交互演示</a></figcaption>
+            </figure>
+            <details data-answer>
+              <summary aria-label="SDN 旧卷题第 1、2 问的答案">查看答案</summary>
+              <div class="answer">
+                <p><strong>第 1 问</strong>。控制与转发分离、逻辑集中控制、网络可编程、接口开放。</p>
+                <p><strong>第 2 问</strong>。先查本机流表的匹配域。<code>Any</code> 表示任意，其余条件都要对上。再看 <code>Forward Pn</code>，从 <code>Pn</code> 出口沿图找到下一台，直到 H2。</p>
+                <p>原卷照片的动作栏没拍全，路线无法唯一确定。若 S1 从 P1 出，S2、S3、S6 都从 P3 出，示例答案是 <strong>S1 → S2 → S3 → S6</strong>。</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
     </section>
     <section id="chapter-2" class="chapter" aria-labelledby="title-2">
       <header class="chapter-header">
@@ -544,9 +567,10 @@
   <script>
     const chapterLinks = document.querySelectorAll('nav a');
     function markChapter() {
-      const id = location.hash || '#chapter-1';
+      const target = document.getElementById(location.hash.slice(1));
+      const id = target?.closest('.chapter')?.id ?? 'chapter-1';
       for (const link of chapterLinks) {
-        if (link.hash === id) link.setAttribute('aria-current', 'true');
+        if (link.hash === '#' + id) link.setAttribute('aria-current', 'true');
         else link.removeAttribute('aria-current');
       }
     }

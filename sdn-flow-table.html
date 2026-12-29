@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SDN 流表演示 · 现代通信网</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.6 system-ui, "Microsoft YaHei", sans-serif; color: #182a2a; background: #f7f6f1; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 28px, 1080px); margin: 0 auto; padding: 30px 0 52px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(1.95rem, 5vw, 3.2rem); line-height: 1.12; }
+    h2 { font-size: 1.2rem; }
+    h3 { font-size: 1rem; }
+    p + p { margin-top: .45rem; }
+    .context { color: #365e54; font-weight: 700; margin-bottom: 5px; }
+    .lede { margin-top: 10px; color: #4d5d5c; }
+    .panel { background: #fffefa; border: 1px solid #d8dfd8; border-radius: 14px; padding: clamp(13px, 2.5vw, 22px); min-width: 0; }
+    .intro, .exercise { margin-top: 16px; }
+    summary { cursor: pointer; color: #145344; font-weight: 700; }
+    .intro p { margin-top: 9px; }
+    .exercise > p { margin-top: 7px; }
+    .note { color: #603e1e; background: #f8eedc; border-radius: 8px; padding: 8px 11px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(235px, 1fr); gap: 16px; margin-top: 14px; }
+    .topology { min-width: 0; }
+    canvas { display: block; width: 100%; height: auto; margin-top: 8px; border: 1px solid #d9e2dd; border-radius: 10px; background: #f9fbf9; }
+    .legend { display: flex; flex-wrap: wrap; gap: 3px 14px; color: #536261; font-size: .83rem; margin-top: 6px; }
+    .legend span::before { display: inline-block; width: 16px; content: ""; border-top: 2px solid #758684; vertical-align: middle; margin-right: 5px; }
+    .legend .traced::before { border-color: #08704c; border-width: 3px; }
+    .legend .control::before { border-top-style: dashed; }
+    .packet { color: #4d5d5c; font-size: .88rem; margin: 6px 0 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { text-align: left; padding: 6px 7px; border-bottom: 1px solid #d9e2dd; white-space: nowrap; }
+    thead { background: #eef2ee; }
+    tbody tr[aria-current="step"] { background: #e4f3e9; color: #124c38; font-weight: 700; }
+    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    label { font-size: .88rem; font-weight: 650; }
+    button, select { font: inherit; min-height: 43px; padding: 6px 11px; border: 1px solid #a8bbb0; border-radius: 8px; background: #fffefa; color: #164c3d; }
+    button, select { cursor: pointer; }
+    button:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #188457; outline-offset: 3px; }
+    .primary { color: #fff; background: #145344; border-color: #145344; font-weight: 650; }
+    button:disabled { opacity: .56; cursor: default; }
+    .trace { background: #eaf4ed; border-left: 3px solid #538a6e; border-radius: 0 8px 8px 0; padding: 10px 13px; margin-top: 12px; }
+    .path { font-weight: 700; color: #174c3b; }
+    @media (max-width: 700px) {
+      main { padding-top: 19px; }
+      .layout { grid-template-columns: 1fr; gap: 10px; }
+      .controls label { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="context">现代通信网 · 旧卷应用第 4 题</p>
+      <h1>SDN 流表怎么看？</h1>
+      <p class="lede">先查本机流表找出端口，再沿着拓扑找到下一台交换机。</p>
+    </header>
+
+    <details class="panel intro">
+      <summary>第 1 问｜SDN 有哪些特征？</summary>
+      <p><strong>控制与转发分离、逻辑集中控制、网络可编程、接口开放。</strong> 控制器制定规则，交换机执行规则。</p>
+    </details>
+
+    <section class="panel exercise" aria-labelledby="trace-title">
+      <h2 id="trace-title">第 2 问｜H1 到 H2 经过哪些交换机？</h2>
+      <p class="note">原卷照片的「动作」栏右侧被裁掉。下面用两组示例出口演示查表，原题的具体路线需要完整流表。</p>
+      <div class="layout">
+        <div class="topology">
+          <h3>网络拓扑</h3>
+          <canvas id="topology" width="1440" height="680" role="img" aria-label="H1 连接 S1。上方经 S2 和 S3，下方经 S4 和 S5，末端经 S6 到 H2。每台交换机还通过控制链路连接控制器。">H1 连接 S1，S6 连接 H2。</canvas>
+          <p class="legend"><span>数据链路</span><span class="traced">已走路径</span><span class="control">控制链路</span></p>
+        </div>
+        <div>
+          <h3>示例流表</h3>
+          <p class="packet">各行均匹配 <strong>200.3.5.7 → 200.3.5.10</strong>。入端口为 <code>Any</code>，表示任意。</p>
+          <table aria-label="示例流表的出端口动作">
+            <thead><tr><th scope="col">交换机</th><th scope="col">动作</th></tr></thead>
+            <tbody>
+              <tr data-switch="S1"><th scope="row">S1</th><td>Forward P1</td></tr>
+              <tr data-switch="S2"><th scope="row">S2</th><td>Forward P3</td></tr>
+              <tr data-switch="S3"><th scope="row">S3</th><td>Forward P3</td></tr>
+              <tr data-switch="S4"><th scope="row">S4</th><td>Forward P3</td></tr>
+              <tr data-switch="S5"><th scope="row">S5</th><td>Forward P3</td></tr>
+              <tr data-switch="S6"><th scope="row">S6</th><td>Forward P3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="controls">
+        <label for="output">S1 的示例出端口</label>
+        <select id="output"><option value="P1">P1 → S2</option><option value="P3">P3 → S4</option></select>
+        <button id="next" class="primary" type="button">走下一跳</button>
+        <button id="reset" type="button">回到 S1</button>
+      </div>
+      <div class="trace" aria-live="polite">
+        <p class="path" id="path"></p>
+        <p id="step"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const nodes = {
+      H1: [42, 177], S1: [136, 177], S2: [262, 108], S3: [458, 108],
+      S4: [262, 253], S5: [458, 253], S6: [581, 177], H2: [678, 177],
+      controller: [360, 36]
+    };
+    const cables = [
+      ['H1', '', 'S1', 'P2'], ['S1', 'P1', 'S2', 'P1'], ['S1', 'P3', 'S4', 'P2'],
+      ['S2', 'P2', 'S4', 'P1'], ['S2', 'P3', 'S3', 'P1'], ['S3', 'P2', 'S5', 'P1'],
+      ['S3', 'P3', 'S6', 'P1'], ['S4', 'P3', 'S5', 'P2'], ['S5', 'P3', 'S6', 'P2'],
+      ['S6', 'P3', 'H2', '']
+    ];
+    const routes = Object.fromEntries(Object.keys(nodes).map(name => [name, {}]));
+    for (const [a, portA, b, portB] of cables) {
+      routes[a][portA] = { node: b, port: portB };
+      routes[b][portB] = { node: a, port: portA };
+    }
+    const fixedActions = { S2: 'P3', S3: 'P3', S4: 'P3', S5: 'P3', S6: 'P3' };
+    const canvas = document.querySelector('#topology');
+    const context = canvas.getContext('2d');
+    context.scale(2, 2);
+    const output = document.querySelector('#output');
+    const next = document.querySelector('#next');
+    const pathText = document.querySelector('#path');
+    const stepText = document.querySelector('#step');
+    const rows = [...document.querySelectorAll('[data-switch]')];
+    let path = ['H1', 'S1'];
+    let incoming = 'P2';
+
+    function line(a, b, color, width, dashed = false) {
+      context.beginPath();
+      context.strokeStyle = color;
+      context.lineWidth = width;
+      context.setLineDash(dashed ? [5, 5] : []);
+      context.moveTo(...nodes[a]);
+      context.lineTo(...nodes[b]);
+      context.stroke();
+      context.setLineDash([]);
+    }
+
+    function text(value, x, y, color, font) {
+      context.font = font;
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.fillStyle = color;
+      context.fillText(value, x, y);
+    }
+
+    function portLabel(from, to, port, offset) {
+      if (!port) return;
+      const [x, y] = nodes[from];
+      const [endX, endY] = nodes[to];
+      const angle = Math.atan2(endY - y, endX - x);
+      const labelX = x + Math.cos(angle) * 37 - Math.sin(angle) * offset;
+      const labelY = y + Math.sin(angle) * 37 + Math.cos(angle) * offset;
+      context.fillStyle = '#f9fbf9';
+      context.fillRect(labelX - 10, labelY - 8, 20, 16);
+      text(port, labelX, labelY, '#364e49', 'bold 13px sans-serif');
+    }
+
+    function draw(current) {
+      context.clearRect(0, 0, 720, 340);
+      for (const name of Object.keys(fixedActions).concat('S1')) {
+        line('controller', name, '#c1cbc7', 1.2, true);
+      }
+      for (const [a, , b] of cables) line(a, b, '#7b8e87', 2.3);
+      for (let i = 1; i < path.length; i++) line(path[i - 1], path[i], '#08704c', 4.5);
+      for (const [a, portA, b, portB] of cables) {
+        portLabel(a, b, portA, -12);
+        portLabel(b, a, portB, 12);
+      }
+      for (const [name, [x, y]] of Object.entries(nodes)) {
+        const controller = name === 'controller';
+        const selected = name === current;
+        const width = controller ? 110 : 53;
+        const color = selected ? '#145344' : '#305a51';
+        context.beginPath();
+        context.roundRect(x - width / 2, y - 16, width, 32, 6);
+        context.fillStyle = selected ? '#145344' : '#eff5ef';
+        context.fill();
+        context.lineWidth = 1.5;
+        context.strokeStyle = color;
+        context.stroke();
+        text(controller ? '控制器' : name, x, y, selected ? '#ffffff' : color, 'bold 18px sans-serif');
+      }
+      text('200.3.5.7', 50, 214, '#536261', '13px sans-serif');
+      text('200.3.5.10', 669, 214, '#536261', '13px sans-serif');
+    }
+
+    function render() {
+      const current = path.at(-1);
+      const actions = { S1: output.value, ...fixedActions };
+      for (const row of rows) {
+        const name = row.dataset.switch;
+        row.lastElementChild.textContent = 'Forward ' + actions[name];
+        row.removeAttribute('aria-current');
+        if (name === current) row.setAttribute('aria-current', 'step');
+      }
+      pathText.textContent = path.join(' → ');
+      next.disabled = current === 'H2';
+      if (current === 'H2') {
+        stepText.textContent = '到达 H2。答题时依次写出路径中的交换机。';
+      } else {
+        const port = actions[current];
+        const destination = routes[current][port].node;
+        stepText.textContent = `${current} 从 ${incoming} 收到包。流表的动作是 Forward ${port}，所以从 ${port} 发往 ${destination}。`;
+      }
+      draw(current);
+    }
+
+    function reset() {
+      path = ['H1', 'S1'];
+      incoming = 'P2';
+      render();
+    }
+
+    next.addEventListener('click', () => {
+      const current = path.at(-1);
+      const exit = current === 'S1' ? output.value : fixedActions[current];
+      const destination = routes[current][exit];
+      path.push(destination.node);
+      incoming = destination.port;
+      render();
+    });
+    output.addEventListener('change', reset);
+    document.querySelector('#reset').addEventListener('click', reset);
+    render();
+  </script>
+</body>
+</html>
