@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f6f1">
-  <meta name="description" content="现代通信网第一至四章的复习小测、课件例题与笔记。答案可单独展开。">
-  <title>第一至四章复习 · 现代通信网</title>
+  <meta name="description" content="按老师最新考纲整理的现代通信网重点、简答和计算例题。">
+  <title>考纲重点 · 现代通信网</title>
   <style>
     :root {
       color-scheme: light;
@@ -49,19 +49,21 @@
       background: var(--paper);
       border-bottom: 1px solid var(--border);
     }
-    nav { display: flex; gap: 8px; padding-block: 8px; }
+    nav { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding-block: 8px; }
     nav a {
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      padding: 5px 14px;
+      padding: 5px 4px;
+      justify-content: center;
+      text-align: center;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--white);
       color: var(--green);
       font-weight: 700;
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
     }
     nav a[aria-current="true"], nav a:hover { background: var(--tint); border-color: #abc8b9; }
     main { padding-block: clamp(22px, 4vw, 40px) 48px; }
@@ -179,8 +181,13 @@
     .review-diagram img { display: block; max-width: 100%; height: auto; border-radius: 7px; }
     .review-diagram figcaption { margin-top: 4px; font-size: .85rem; color: var(--muted); }
     .review-diagram a { color: var(--green); }
-    @media (max-width: 540px) {
-      nav a { flex: 1; justify-content: center; text-align: center; padding-inline: 4px; font-size: .82rem; }
+    .table-wrap { overflow-x: auto; }
+    .table-wrap table { margin-bottom: 0; }
+    .table-wrap code { white-space: nowrap; }
+    .review-item .source { color: var(--muted); font-size: .86rem; }
+    @media (max-width: 720px) {
+      :root { scroll-padding-top: 126px; }
+      nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .nav-topic { display: none; }
     }
   </style>
@@ -188,15 +195,18 @@
 <body>
   <header class="hero wrap">
     <p class="course">现代通信网</p>
-    <h1>第一至四章复习</h1>
-    <p class="intro">按章节看小测、例题和笔记。先独立作答，再展开答案。</p>
+    <h1>考纲重点</h1>
+    <p class="intro">按老师最新划定的范围复习。先做例题，再展开答案。</p>
   </header>
   <div class="nav-shell">
     <nav class="wrap" aria-label="选择章节">
-      <a href="#chapter-1"><span>第一章<span class="nav-topic"> · 绪论</span></span></a>
-      <a href="#chapter-2"><span>第二章<span class="nav-topic"> · 传送网</span></span></a>
-      <a href="#chapter-3"><span>第三章<span class="nav-topic"> · 分组</span></span></a>
-      <a href="#chapter-4"><span>第四章<span class="nav-topic"> · 以太网</span></span></a>
+      <a href="#chapter-1"><span>第 1 章<span class="nav-topic"> · 绪论</span></span></a>
+      <a href="#chapter-3"><span>第 3 章<span class="nav-topic"> · 分组</span></span></a>
+      <a href="#chapter-4"><span>第 4 章<span class="nav-topic"> · 以太网</span></span></a>
+      <a href="#chapter-5"><span>第 5 章<span class="nav-topic"> · IP/TCP</span></span></a>
+      <a href="#chapter-9"><span>第 9 章<span class="nav-topic"> · 接入网</span></span></a>
+      <a href="#chapter-11"><span>第 11 章<span class="nav-topic"> · 融合</span></span></a>
+      <a href="#chapter-12"><span>第 12 章<span class="nav-topic"> · SDN</span></span></a>
     </nav>
   </div>
   <main class="wrap">
@@ -205,6 +215,33 @@
         <h2 id="title-1">第一章《绪论》</h2>
         <button class="all-answers" type="button" hidden>展开本章答案</button>
       </header>
+      <div class="group">
+        <h3>老师划的重点</h3>
+        <div class="review-items">
+          <article class="review-item">
+            <h4>通信网的垂直划分</h4>
+            <p>按功能分三个部分。<strong>业务网</strong>提供电话、数据等业务。<strong>传送网</strong>提供传输通道。<strong>支撑网</strong>保障网络正常运行。</p>
+            <p>支撑网再分为<strong>同步网、信令网、管理网</strong>。同步网负责时钟同步，信令网传送控制信息，管理网监测并管理网络。</p>
+          </article>
+          <article class="review-item">
+            <h4>面向连接、无连接、数据报与虚电路</h4>
+            <ul>
+              <li><strong>面向连接</strong>。先建立连接，再传输，完成后释放。例子有电路交换、分组交换中的虚电路，以及传输层的 TCP。</li>
+              <li><strong>无连接</strong>。无需预先建连，直接发送带目的地址的数据。例子有分组交换中的数据报，以及 IP、UDP。</li>
+              <li><strong>虚电路的特点</strong>。建连时选定逻辑路径并建立转发表项。同一虚电路的分组沿该路径转发，交换节点根据虚电路标识查表。物理链路可由多条虚电路共享。</li>
+              <li><strong>数据报的特点</strong>。各分组携带目的地址，节点逐个查表，分组可能走不同路径，也可能走相同路径。</li>
+            </ul>
+            <p><strong>实电路与虚电路</strong>。两者都先建连。实电路为通信预留沿途的物理信道资源，例如传统电路交换电话的时隙。虚电路预先建立的是逻辑连接，分组可与其他流共享链路，例如 X.25 或 ATM 的虚电路。</p>
+          </article>
+          <article class="review-item">
+            <h4>分层结构｜协议、接口和 SAP</h4>
+            <p><strong>协议</strong>是两端同一层的对等实体遵守的通信规则，例如两端的 TCP 按同一套规则确认数据。</p>
+            <p><strong>接口</strong>规定同一设备上相邻层如何交互，下层通过接口为上层提供服务。<strong>SAP（服务访问点）</strong>是上层在这套接口上访问下层服务的逻辑位置。</p>
+            <p>记成一句。<strong>同层讲协议，相邻层讲接口，上层在 SAP 用下层服务。</strong></p>
+            <p>从底往上看，物理层传比特，数据链路层传帧，网络层处理分组和路由。</p>
+          </article>
+        </div>
+      </div>
       <div class="group"><h3>填空题</h3><ol start="1">
         <li><span class="number" aria-hidden="true">1</span><div>
           <p id="q-1-1" class="question">从功能上看，直接向用户提供电话、数据等业务的是（　　）；提供传输通道的是（　　）；保障通信网正常运行的是（　　）。</p>
@@ -278,79 +315,33 @@
           </article>
         </div>
       </div>
-      <div class="group" id="sdn-exam">
-        <h3>旧卷应用第 4 题</h3>
-        <div class="review-items">
-          <article class="review-item">
-            <h4>SDN 与 OpenFlow</h4>
-            <p>旧卷排序版第 <strong>8–9</strong> 页。SDN 概念见合订版 PPT 第 <strong>155</strong> 页。</p>
-            <p><strong>第 1 问</strong>。说明 SDN 有哪些特征。</p>
-            <p><strong>第 2 问</strong>。H1（<code>200.3.5.7</code>）给 H2（<code>200.3.5.10</code>）发 IP 包。根据流表写出依次经过的交换机。</p>
-            <figure class="review-diagram">
-              <img src="sdn-topology.png" width="1440" height="680" loading="lazy" alt="旧卷 SDN 题的拓扑。H1 接 S1，H2 接 S6，S2 至 S5 连接中间链路，各交换机的端口已标出。">
-              <figcaption><a href="sdn-flow-table.html#trace-title">打开第 2 问交互演示</a></figcaption>
-            </figure>
-            <details data-answer>
-              <summary aria-label="SDN 旧卷题第 1、2 问的答案">查看答案</summary>
-              <div class="answer">
-                <p><strong>第 1 问</strong>。控制与转发分离、逻辑集中控制、网络可编程、接口开放。</p>
-                <p><strong>第 2 问</strong>。先查本机流表的匹配域。<code>Any</code> 表示任意，其余条件都要对上。再看 <code>Forward Pn</code>，从 <code>Pn</code> 出口沿图找到下一台，直到 H2。</p>
-                <p>原卷照片的动作栏没拍全，路线无法唯一确定。若 S1 从 P1 出，S2、S3、S6 都从 P3 出，示例答案是 <strong>S1 → S2 → S3 → S6</strong>。</p>
-              </div>
-            </details>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section id="chapter-2" class="chapter" aria-labelledby="title-2">
-      <header class="chapter-header">
-        <h2 id="title-2">第二章《传送网》</h2>
-        <button class="all-answers" type="button" hidden>展开本章答案</button>
-      </header>
-      <div class="group"><h3>填空题</h3><ol start="1">
-        <li><span class="number" aria-hidden="true">1</span><div>
-          <p id="q-2-1" class="question">同一根光纤上，不同业务用不同波长来区分，这叫（　　）复用；用不同时间片来区分，这叫（　　）复用。</p>
-          <details data-answer><summary aria-label="第 1 题答案">答案</summary><p class="answer"><strong>波分复用 WDM、时分复用 TDM</strong>。</p></details>
-        </div></li>
-        <li><span class="number" aria-hidden="true">2</span><div>
-          <p id="q-2-2" class="question">STM-N 帧里，用于帧同步、误码监测和维护的是（　　）；用于指明虚容器起始位置的是（　　）；承载业务数据的是（　　）。</p>
-          <details data-answer><summary aria-label="第 2 题答案">答案</summary><p class="answer"><strong>段开销 SOH、管理单元指针 AU-PTR、信息净负荷区</strong>。</p></details>
-        </div></li>
-        <li><span class="number" aria-hidden="true">3</span><div>
-          <p id="q-2-3" class="question">一条 SDH 线路经过中间站，该站要取下给本站的几路 E1，再插入本站的新业务，其余业务继续传送。应使用（　　）。如果只是长距离传输后信号需要再生，应使用（　　）。</p>
-          <details data-answer><summary aria-label="第 3 题答案">答案</summary><p class="answer"><strong>分插复用器 ADM、再生中继器 REG</strong>。</p></details>
-        </div></li>
-      </ol></div>
-      <div class="group"><h3>判断题</h3><ol start="4">
-        <li><span class="number" aria-hidden="true">4</span><div>
-          <p id="q-2-4" class="question">PDH 是准同步数字体系，各支路时钟可能有小偏差；从高次群取出低速支路时，通常要逐级分接。（　　）</p>
-          <details data-answer><summary aria-label="第 4 题答案">答案</summary><p class="answer"><strong>对</strong>。这是 PDH 和 SDH 对比时常考的一点。</p></details>
-        </div></li>
-        <li><span class="number" aria-hidden="true">5</span><div>
-          <p id="q-2-5" class="question">传统 MSTP 在 SDH 基础上增加了以太网等业务的接入和适配能力，线路侧仍可以用 STM-N 帧传送。（　　）</p>
-          <details data-answer><summary aria-label="第 5 题答案">答案</summary><p class="answer"><strong>对</strong>。MSTP 扩展了业务接入和处理，沿用 SDH 传送能力。</p></details>
-        </div></li>
-        <li><span class="number" aria-hidden="true">6</span><div>
-          <p id="q-2-6" class="question">PTN 可以预先建立分组传送路径，所以每项业务都要独占沿途链路的固定带宽。（　　）</p>
-          <details data-answer><summary aria-label="第 6 题答案">答案</summary><p class="answer"><strong>错</strong>。PTN 的路径可以预先建立，多路业务仍可通过<strong>统计复用</strong>共享带宽。</p></details>
-        </div></li>
-      </ol></div>
-      <div class="group"><h3>简答和计算</h3><ol start="7">
-        <li><span class="number" aria-hidden="true">7</span><div>
-          <p id="q-2-7" class="question">说出支路信号进入 STM-N 的<strong>三个步骤</strong>，每一步各写一句作用。</p>
-          <details data-answer><summary aria-label="第 7 题答案">答案</summary><p class="answer"><strong>映射 → 定位 → 复用</strong>。映射把支路信号装入相应的虚容器；定位用指针指出虚容器的位置；复用把多个低阶单元组合成高阶结构。</p></details>
-        </div></li>
-        <li><span class="number" aria-hidden="true">8</span><div>
-          <p id="q-2-8" class="question">已知 STM-1 每帧 <strong>9 行 × 270 列</strong>，每格 1 字节，每秒 <strong>8000 帧</strong>。求 <strong>STM-4 的线路速率</strong>。如果题图中 STM-1 的 E1 复用路径是 <strong>×3、×7、×3</strong>，那么 STM-4 全部按这种方式复用，一共能装多少路 E1？</p>
-          <details data-answer><summary aria-label="第 8 题答案">答案</summary><p class="answer">STM-1 的速率是 <code>9 × 270 × 8 × 8000 = 155,520,000 bit/s = 155.52 Mb/s</code>，所以 STM-4 的速率为 <strong>622.08 Mb/s</strong>。E1 支路数为 <code>3 × 7 × 3 × 4 = 252</code> 路。</p></details>
-        </div></li>
-      </ol></div>
     </section>
     <section id="chapter-3" class="chapter" aria-labelledby="title-3">
       <header class="chapter-header">
         <h2 id="title-3">第三章《分组交换原理》</h2>
         <button class="all-answers" type="button" hidden>展开本章答案</button>
       </header>
+      <div class="group">
+        <h3>老师划的重点</h3>
+        <div class="review-items">
+          <article class="review-item">
+            <h4>停等与滑动窗口｜判状态、算效率</h4>
+            <p>停等一次只发一帧，等确认后再发。滑动窗口允许连续发多帧，收到累计确认后向前滑。按题目的 ACK 约定，区分<strong>已确认、已发未确认、还能发、窗口外暂不能发</strong>。序号有 <code>2<sup>k</sup></code> 个，用完后循环。</p>
+            <p>设帧发送时延 <code>T = L/R</code>，单程传播为 <code>D</code>，窗口为 <code>W</code>。忽略 ACK 发送和处理时间时，<strong>停等效率 <code>U = T/(T+2D)</code>；窗口效率 <code>U = min(1, WT/(T+2D))</code></strong>。实际速率等于 <code>U × R</code>。</p>
+          </article>
+          <article class="review-item">
+            <h4>CRC 和互联网校验和｜先记用在哪一层</h4>
+            <p><strong>CRC</strong>常用于数据链路层检错，例如以太网帧的 FCS。生成多项式为 <code>k</code> 阶，原数据补 <code>k</code> 个零后做模 2 除法，所得余数写成 <code>k</code> 位。接收端拿收到的整串验余数，非零表示检出差错。</p>
+            <p><strong>互联网校验和</strong>用于 IPv4、TCP、UDP。IPv4 的校验和只保护 IP 首部；TCP、UDP 的计算覆盖伪首部、各自的首部和数据。算法是按 16 位相加、进位加回最低位、最后取反。</p>
+          </article>
+          <article class="review-item">
+            <h4>路由计算二选一｜LS 或 DV（结合 RIP）</h4>
+            <p><strong>LS</strong>用 Dijkstra，每轮从未确定的节点中选「从起点累计代价最小」的点，再更新其邻居，最后按前驱还原路径。</p>
+            <p><strong>DV</strong>对每个目的比较「到邻居的代价＋邻居报来的距离」。RIP 只跟邻居交换到各目的网络的距离，收到通告后<strong>加 1 跳</strong>，<strong>16 跳不可达</strong>。原下一跳正是通告者时，要用它的新距离更新，即使变大；其他邻居报来的新路径更短才换。</p>
+            <p class="source">RIP 见第五章第三讲第 8–13、21–34 页，合订版第 534–539、547–560 页。</p>
+          </article>
+        </div>
+      </div>
       <div class="group">
         <h3>例题与笔记</h3>
         <div class="review-items">
@@ -395,7 +386,7 @@
             <details data-answer>
               <summary aria-label="滑动窗口例题 2｜利用率与实际速率的答案">查看答案</summary>
               <div class="answer">
-                <p>第一帧的 ACK 在 <strong>488 ms</strong> 后返回。按题目的简化条件，利用率为 <code>8W ÷ 488</code>（最多 100%），本题的实际帧速率为 <code>W ÷ 0.488</code>。</p>
+                <p>第一帧的 ACK 在 <strong>488 ms</strong> 后返回。按题目的简化条件，利用率为 <code>min(1, 8W ÷ 488)</code>，实际帧速率为 <code>min(W ÷ 0.488, 1 ÷ 0.008)</code>。窗口最小取 <strong>61</strong> 时达到理想的 100%。</p>
                 <table>
                 <thead>
                 <tr>
@@ -461,7 +452,7 @@
           <article class="review-item">
             <h4>LS 链路状态｜Dijkstra 例题</h4>
             <p><strong>教材第 89 页起，合订版 PPT 第 247–257 页</strong>。从起点 A 初始化距离。每轮选一个尚未确定、<strong>从 A 出发的总代价最小</strong>的节点，再用它更新邻居。候选代价等于到这个节点的代价加上下一条边的代价。候选值更小时，同时更新<strong>距离和前驱</strong>。</p>
-            <p><strong>例题</strong>。合订版 PPT 第 <strong>248–256</strong> 页。从 A 出发，直连 C 的代价为 5。先确定 D，再确定 E，最后求 A 到 C 的最短路径。</p>
+            <p><strong>例题</strong>。取合订版 PPT 第 <strong>248–256</strong> 页中与 A 到 C 相关的四个点。边的代价是 A–C=5、A–D=1、D–C=3、D–E=1、E–C=1。求 A 到 C 的最短路径。</p>
             <details data-answer>
               <summary aria-label="LS 链路状态｜Dijkstra 例题的答案">查看答案</summary>
               <div class="answer">
@@ -486,6 +477,29 @@
               </div>
             </details>
           </article>
+          <article class="review-item">
+            <h4>DV × RIP｜练一次完整路由表更新</h4>
+            <p>A 收到邻居 C 的通告。对照旧表，写出 A 更新后的距离和下一跳。课程例题见合订版第 559–560 页。</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">目的网</th><th scope="col">A 原表（跳数、下一跳）</th><th scope="col">C 通告的跳数</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">N1</th><td>6，B</td><td>无通告</td></tr>
+                  <tr><th scope="row">N2</th><td>2，C</td><td>3</td></tr>
+                  <tr><th scope="row">N3</th><td>无记录</td><td>7</td></tr>
+                  <tr><th scope="row">N6</th><td>7，F</td><td>4</td></tr>
+                  <tr><th scope="row">N8</th><td>3，E</td><td>2</td></tr>
+                  <tr><th scope="row">N9</th><td>4，F</td><td>5</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <details data-answer>
+              <summary>查看更新后的路由表</summary>
+              <div class="answer">
+                <p><strong>N1 仍是 6，B</strong>。<strong>N2 改为 4，C</strong>，原下一跳就是 C。<strong>N3 新增 8，C</strong>。<strong>N6 改为 5，C</strong>，因为更近。<strong>N8 保持 3，E</strong>，候选同价。<strong>N9 保持 4，F</strong>，候选更远。</p>
+              </div>
+            </details>
+          </article>
         </div>
       </div>
     </section>
@@ -494,6 +508,33 @@
         <h2 id="title-4">第四章《以太网》</h2>
         <button class="all-answers" type="button" hidden>展开本章答案</button>
       </header>
+      <div class="group">
+        <h3>老师划的重点</h3>
+        <div class="review-items">
+          <article class="review-item">
+            <h4>IEEE 802 参考模型｜LLC 和 MAC</h4>
+            <p><strong>LLC（逻辑链路控制）和 MAC（介质访问控制）都在数据链路层。</strong> LLC 在上，提供逻辑链路服务；MAC 在下，负责 MAC 帧和共享介质的访问。物理层负责传输比特流。</p>
+          </article>
+          <article class="review-item">
+            <h4>CSMA/CD｜会不会检测到冲突</h4>
+            <p>共享半双工以太网里，假设最大单程传播时延为 <code>τ</code>。<strong>争用期是 <code>2τ</code></strong>，最坏情况下帧发送时间要满足 <code>L/R ≥ 2τ</code>，因此理论最短帧长 <code>L<sub>min</sub> = R × 2τ</code>。</p>
+            <p><strong>题目明确两站同时发送</strong>时，对方信号经过单程传播时延 <code>D</code> 就到达本端。若 <code>D &lt; L/R</code>，两端都还在发送，能检测到碰撞。题目问「保证最坏情况」才用往返时延。</p>
+            <p>共享式以太网常用 Hub，各站共享带宽和冲突域。交换式各端口隔开冲突域，点对点全双工时不发生碰撞。交换机同一 VLAN 的广播仍可跨端口转发。</p>
+          </article>
+          <article class="review-item" id="vlan-frame">
+            <h4>VLAN 重点｜作用、帧格式、两种链路</h4>
+            <p><strong>作用</strong>。缩小广播域、实现二层隔离、方便用户管理。一个 VLAN 是一个二层广播域。</p>
+            <p><strong>IEEE 802.1Q</strong>在<strong>源 MAC 和原类型或长度字段之间</strong>插入 4 字节标签。普通以太网的最大帧长 <strong>1518 B</strong>，加一个标签后变为 <strong>1522 B</strong>，两者都含 FCS。</p>
+            <p><code>目的 MAC → 源 MAC → 802.1Q 标签 → 类型/长度 → 数据 → FCS</code></p>
+            <p>标签由 <strong>TPID（2 B，常见 0x8100）</strong>和 <strong>TCI（2 B）</strong>组成。TCI 中优先级 3 bit、DEI 1 bit（课件记 CFI）、VLAN ID 12 bit。</p>
+            <ul>
+              <li><strong>接入链路（Access）</strong>。主机接交换机，通常属于一个 VLAN，主机发收普通无标签帧。</li>
+              <li><strong>中继链路（Trunk）</strong>。交换机之间互联，通常用标签区分并承载多个 VLAN。</li>
+            </ul>
+            <p class="source">VLAN 的作用和标签见合订版第 351–356 页。</p>
+          </article>
+        </div>
+      </div>
       <div class="group">
         <h3>旧卷例题</h3>
         <div class="review-items">
@@ -559,6 +600,237 @@
               <img src="vlan-broadcast.png" width="1280" height="670" loading="lazy" alt="H1 发出的 VLAN 10 广播经 B1、B2、B3 到达 H6，VLAN 20 的 H4 收不到">
               <figcaption><a href="vlan-broadcast.png">打开 VLAN 示意图原图</a></figcaption>
             </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="chapter-5" class="chapter" aria-labelledby="title-5">
+      <header class="chapter-header">
+        <h2 id="title-5">第五章《互联网及 TCP/IP 协议》</h2>
+        <button class="all-answers" type="button" hidden>展开本章答案</button>
+      </header>
+      <div class="group">
+        <div class="review-items">
+          <article class="review-item">
+            <h4>IPv4 首部｜重点背第 8 项 TTL</h4>
+            <p><strong>TTL（生存时间）</strong>占 8 位。每经过一个路由器通常减 1，减到 0 就丢弃，通常回发 ICMP 超时报文。它防止分组在环路里无限转发。</p>
+            <details data-answer>
+              <summary>展开首部各字段</summary>
+              <div class="answer table-wrap">
+                <table>
+                  <thead><tr><th scope="col">字段</th><th scope="col">作用</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">版本</th><td>本题为 IPv4，字段值为 4。</td></tr>
+                    <tr><th scope="row">首部长度</th><td>单位为 4 B。无选项时值为 5，即 20 B。</td></tr>
+                    <tr><th scope="row">区分服务（服务类型）</th><td>表示所需的服务或转发处理方式。</td></tr>
+                    <tr><th scope="row">总长度</th><td>首部加数据的总字节数。</td></tr>
+                    <tr><th scope="row">标识</th><td>同一个 IP 数据报的各分片使用相同标识。</td></tr>
+                    <tr><th scope="row">标志</th><td>DF=1 禁止分片。MF=1 表示后面还有分片。</td></tr>
+                    <tr><th scope="row">片偏移</th><td>指出该分片在原数据中的位置，以 8 B 为单位。</td></tr>
+                    <tr><th scope="row">生存时间 TTL</th><td>限制分组能在网络里走多少跳。</td></tr>
+                    <tr><th scope="row">协议</th><td>指出数据交给哪个协议。例如 TCP=6、UDP=17。</td></tr>
+                    <tr><th scope="row">首部校验和</th><td>只校验 IPv4 首部。转发时 TTL 改变，校验和也要更新。</td></tr>
+                    <tr><th scope="row">源与目的地址</th><td>各 32 位，分别表示发送端和目的端的 IPv4 地址。</td></tr>
+                    <tr><th scope="row">可选字段与填充</th><td>选项扩展首部功能，填充把首部补齐到 4 B 的整数倍。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <p class="source">见第五章第二讲第 11–27 页。TTL 在原课件第 21 页，合订版第 444 页。</p>
+          </article>
+          <article class="review-item">
+            <h4>网络层与 IP 编址</h4>
+            <p>网络层用 IP 地址标识接口，把分组从源网络送到目的网络。<strong>路由选择</strong>决定路线，<strong>转发</strong>是路由器查表后把当前分组交给下一跳。</p>
+            <p>IPv4 共 32 位。分类编址的 A、B、C 类默认前缀分别是 <code>/8</code>、<code>/16</code>、<code>/24</code>。CIDR 用 <code>地址/前缀长度</code>表示地址块，例如 <code>/20</code> 表示前 20 位是网络前缀。</p>
+            <p><strong>网络地址</strong>是 IP 与掩码按位与，主机位全 0。<strong>广播地址</strong>是同一前缀下主机位全 1。普通考试子网的可用主机数为 <code>2<sup>主机位数</sup>−2</code>。路由表多项匹配时选最长前缀。</p>
+          </article>
+          <article class="review-item" id="example-5-1">
+            <h4>教材例 5.1｜10 个等长子网</h4>
+            <p>某机构获得 B 类地址块 <strong><code>180.32.0.0/16</code></strong>，规划 10 个主机规模相近的子网。按本例保留全 0 和全 1 子网的口径，求各子网的网络地址、掩码和广播地址。</p>
+            <details data-answer>
+              <summary>查看计算步骤和 10 个子网</summary>
+              <div class="answer">
+                <ol>
+                  <li>借 3 位只得到 8 块，不够。借 <strong>4 位</strong>得到 16 块，按本例保留两个后有 14 块可选。</li>
+                  <li>新前缀是 <strong><code>/20</code></strong>，掩码为 <strong><code>255.255.240.0</code></strong>。第三个字节的步长为 <code>256−240 = 16</code>，每块剩 12 位给主机，可用地址 <code>2<sup>12</sup>−2 = 4094</code> 个。</li>
+                  <li>取前 10 个可用块。第三个字节从 16 开始每次加 16。每块广播地址的第三个字节是「下一块开头减 1」，末字节为 255。</li>
+                </ol>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th scope="col">子网号</th><th scope="col">网络地址</th><th scope="col">广播地址</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">1</th><td><code>180.32.16.0/20</code></td><td><code>180.32.31.255</code></td></tr>
+                      <tr><th scope="row">2</th><td><code>180.32.32.0/20</code></td><td><code>180.32.47.255</code></td></tr>
+                      <tr><th scope="row">3</th><td><code>180.32.48.0/20</code></td><td><code>180.32.63.255</code></td></tr>
+                      <tr><th scope="row">4</th><td><code>180.32.64.0/20</code></td><td><code>180.32.79.255</code></td></tr>
+                      <tr><th scope="row">5</th><td><code>180.32.80.0/20</code></td><td><code>180.32.95.255</code></td></tr>
+                      <tr><th scope="row">6</th><td><code>180.32.96.0/20</code></td><td><code>180.32.111.255</code></td></tr>
+                      <tr><th scope="row">7</th><td><code>180.32.112.0/20</code></td><td><code>180.32.127.255</code></td></tr>
+                      <tr><th scope="row">8</th><td><code>180.32.128.0/20</code></td><td><code>180.32.143.255</code></td></tr>
+                      <tr><th scope="row">9</th><td><code>180.32.144.0/20</code></td><td><code>180.32.159.255</code></td></tr>
+                      <tr><th scope="row">10</th><td><code>180.32.160.0/20</code></td><td><code>180.32.175.255</code></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+            <p class="source">教材例 5.1，解法续在第 146 页。配套课件同类题见第五章第二讲第 51–52 页。</p>
+          </article>
+          <article class="review-item">
+            <h4>教材例 5.2｜变长子网划分（附图对应）</h4>
+            <p>对 <code>200.117.15.0/24</code> 划分 6 个子网，分别满足 100 台、60 台和四组各 10 台主机。</p>
+            <details data-answer>
+              <summary>查看分配结果</summary>
+              <div class="answer">
+                <p>先分最大的，用 <code>2<sup>h</sup>−2</code> 填够主机数。100 台用 <code>200.117.15.0/25</code>（126 台），60 台用 <code>200.117.15.128/26</code>（62 台）。其余四块从 <code>200.117.15.192</code>、<code>.208</code>、<code>.224</code>、<code>.240</code> 开始，分别用 <code>/28</code>（各 14 台）。</p>
+              </div>
+            </details>
+            <p class="source">教材第 146–147 页。例 5.1 的各块等长，例 5.2 则按各部门规模选不同前缀。</p>
+          </article>
+          <article class="review-item" id="tcp-connection">
+            <h4>TCP 三次握手与四次挥手</h4>
+            <p><strong>Seq</strong>是本报文的起始序号，<strong>Ack</strong>是下一个期望收到的序号。SYN、FIN 各占 1 个序号；无数据的纯 ACK 不占序号；发送数据则按字节数累加。</p>
+            <details data-answer>
+              <summary>三次握手｜看教材图 5-40 的数字</summary>
+              <div class="answer">
+                <ol>
+                  <li><strong>A → B，SYN</strong>。A 发建连请求，<code>Seq=5000</code>。</li>
+                  <li><strong>B → A，SYN + ACK</strong>。B 发自己的初始序号 <code>Seq=8000</code>，确认 A 的 SYN，<code>Ack=5001</code>。</li>
+                  <li><strong>A → B，ACK</strong>。A 用 <code>Seq=5001</code>，确认 B 的 SYN，<code>Ack=8001</code>。</li>
+                </ol>
+                <p>第三步确认 B 的初始序号，也让 B 知道自己的回复到达了 A。</p>
+              </div>
+            </details>
+            <details data-answer>
+              <summary>四次挥手｜看教材图 5-42 的数字</summary>
+              <div class="answer">
+                <ol>
+                  <li><strong>A → B，FIN + ACK</strong>。A 发完了，<code>Seq=921, Ack=367</code>。</li>
+                  <li><strong>B → A，ACK</strong>。B 先确认 A 的 FIN，<code>Seq=367, Ack=922</code>。此时 B 仍可向 A 发送数据。</li>
+                  <li><strong>B → A，FIN + ACK</strong>。B 也发完后关闭自己的发送方向。按图中无额外数据时，<code>Seq=367, Ack=922</code>。</li>
+                  <li><strong>A → B，ACK</strong>。A 确认 B 的 FIN，<code>Seq=922, Ack=368</code>，随后进入 TIME_WAIT。</li>
+                </ol>
+                <p>两个方向分别关。先确认对方的 FIN，自己发完再发 FIN，所以典型过程是四个报文。</p>
+              </div>
+            </details>
+            <details data-answer>
+              <summary>图 5-41｜数据段确认号怎么加</summary>
+              <div class="answer"><p>从 <code>Seq=922</code> 发 23 B，下一期待序号是 <code>Ack=945</code>。再从 <code>Seq=945</code> 发 15 B，下一期待序号是 <code>Ack=960</code>。</p></div>
+            </details>
+            <p class="source">教材第 176–178 页，图 5-40 至图 5-42。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="chapter-9" class="chapter" aria-labelledby="title-9">
+      <header class="chapter-header">
+        <h2 id="title-9">第九章《宽带接入网》</h2>
+        <button class="all-answers" type="button" hidden>展开本章答案</button>
+      </header>
+      <div class="group">
+        <div class="review-items">
+          <article class="review-item">
+            <h4>xDSL 分类</h4>
+            <p>xDSL 是利用铜质电话双绞线提供数字接入的一组技术，<code>x</code> 代表不同类型。</p>
+            <details data-answer>
+              <summary>背五种类型</summary>
+              <div class="answer"><p><strong>HDSL</strong> 高比特率数字用户线，<strong>SDSL</strong> 对称数字用户线，<strong>VDSL</strong> 甚高比特率数字用户线，<strong>ADSL</strong> 非对称数字用户线，<strong>RADSL</strong> 速率自适应数字用户线。ADSL 常见下行快于上行。</p></div>
+            </details>
+          </article>
+          <article class="review-item">
+            <h4>光纤接入｜按 ONU 位置和 ODN 技术分类</h4>
+            <p>光接入网用光纤把局端和用户侧连起来。OLT 在局端，ONU 在用户侧，ODN 是二者之间的光分配网络。</p>
+            <details data-answer>
+              <summary>查看两种分类及区别</summary>
+              <div class="answer">
+                <p><strong>按 ONU 放在哪</strong>。FTTC 光纤到路边，FTTB 光纤到楼，FTTH 光纤到户。</p>
+                <p><strong>按 ODN 用什么设备</strong>。AON（有源光网络）在分配网络中用需要供电的有源设备。PON（无源光网络）在 ODN 内用无源分光器等器件分配光信号，配线段无需供电，局端 OLT 和用户侧 ONU 仍需供电。</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="chapter-11" class="chapter" aria-labelledby="title-11">
+      <header class="chapter-header">
+        <h2 id="title-11">第十一章《网络融合与演进》</h2>
+        <button class="all-answers" type="button" hidden>展开本章答案</button>
+      </header>
+      <div class="group">
+        <div class="review-items">
+          <article class="review-item">
+            <h4>网络融合的概念与内容</h4>
+            <p>原先分离的网络和业务逐步演进到统一网络，在同一网络上提供多种综合业务。</p>
+            <details data-answer>
+              <summary>背网络融合的五个层面</summary>
+              <div class="answer">
+                <ol>
+                  <li><strong>业务层</strong>。从业务捆绑逐步发展为综合业务。</li>
+                  <li><strong>控制层</strong>。统一呼叫和会话控制，典型技术有软交换、IMS。</li>
+                  <li><strong>承载层</strong>。统一平台传输多种业务，并满足各自的服务质量要求。</li>
+                  <li><strong>接入或终端层</strong>。固定、移动等接入方式互通，终端能支持多种接入和业务。</li>
+                  <li><strong>运维管理层</strong>。融合运营支撑和网络管理系统。</li>
+                </ol>
+              </div>
+            </details>
+            <p class="source">第十一章课件第 4–6 页。</p>
+          </article>
+          <article class="review-item">
+            <h4>NGN 的提出和前两项特征</h4>
+            <p><strong>提出背景</strong>。网络功能进一步解耦。NGN 概念出现在 20 世纪 90 年代末，指以 IP 为中心、能提供语音、数据和多媒体的下一代融合网络。</p>
+            <details data-answer>
+              <summary>背主要特征的前两项</summary>
+              <div class="answer">
+                <ol>
+                  <li><strong>开放、分层的网络体系结构</strong>。各层通过标准接口和协议交互，业务、呼叫控制、承载、接入可以分离。</li>
+                  <li><strong>业务驱动型网络</strong>。业务与承载网络分离，能灵活部署新业务，用户可以按需求选择或配置业务。</li>
+                </ol>
+              </div>
+            </details>
+            <p class="source">第十一章课件第 9–10 页。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="chapter-12" class="chapter" aria-labelledby="title-12">
+      <header class="chapter-header">
+        <h2 id="title-12">第十二章《SDN 和 NFV》</h2>
+        <button class="all-answers" type="button" hidden>展开本章答案</button>
+      </header>
+      <div class="group">
+        <div class="review-items">
+          <article class="review-item">
+            <h4>SDN 概念、特征与接口</h4>
+            <p>SDN 是软件定义网络。控制器决定网络怎么走，交换机按流表转发。</p>
+            <ul>
+              <li><strong>新课件列三项</strong>。转控分离、集中控制、开放可编程接口。</li>
+              <li><strong>旧卷 4 分题写四点</strong>。控制与转发分离、逻辑集中控制、网络可编程、接口开放。最后两点对应课件合写的「开放可编程接口」。</li>
+              <li><strong>三层和两种接口</strong>。应用层、控制层、转发层。北向接口接应用，南向接口接转发设备，OpenFlow 是典型南向协议。</li>
+            </ul>
+            <p class="source">第十二章课件第 10、14–15、23–33 页。旧卷应用第 4 题在排序版第 8–9 页。</p>
+          </article>
+        </div>
+      </div>
+      <div class="group" id="sdn-exam">
+        <h3>旧卷应用第 4 题</h3>
+        <div class="review-items">
+          <article class="review-item">
+            <h4>SDN 与 OpenFlow</h4>
+            <p>旧卷排序版第 <strong>8–9</strong> 页。SDN 概念见合订版 PPT 第 <strong>155</strong> 页。</p>
+            <p><strong>第 1 问</strong>。说明 SDN 有哪些特征。</p>
+            <p><strong>第 2 问</strong>。H1（<code>200.3.5.7</code>）给 H2（<code>200.3.5.10</code>）发 IP 包。根据流表写出依次经过的交换机。</p>
+            <figure class="review-diagram">
+              <img src="sdn-topology.png" width="1440" height="680" loading="lazy" alt="旧卷 SDN 题的拓扑。H1 接 S1，H2 接 S6，S2 至 S5 连接中间链路，各交换机的端口已标出。">
+              <figcaption><a href="sdn-flow-table.html#trace-title">打开第 2 问交互演示</a></figcaption>
+            </figure>
+            <details data-answer>
+              <summary aria-label="SDN 旧卷题第 1、2 问的答案">查看答案</summary>
+              <div class="answer">
+                <p><strong>第 1 问</strong>。控制与转发分离、逻辑集中控制、网络可编程、接口开放。</p>
+                <p><strong>第 2 问</strong>。先查本机流表的匹配域。<code>Any</code> 表示任意，其余条件都要对上。再看 <code>Forward Pn</code>，从 <code>Pn</code> 出口沿图找到下一台，直到 H2。</p>
+                <p>原卷照片的动作栏没拍全，路线无法唯一确定。若 S1 从 P1 出，S2、S3、S6 都从 P3 出，示例答案是 <strong>S1 → S2 → S3 → S6</strong>。</p>
+              </div>
+            </details>
           </article>
         </div>
       </div>
