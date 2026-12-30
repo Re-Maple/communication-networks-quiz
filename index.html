@@ -42,6 +42,13 @@
     .course::before { content: ""; width: 17px; height: 2px; background: var(--green); }
     h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.5rem); letter-spacing: -.045em; line-height: 1.17; }
     .intro { max-width: 39ch; margin: 13px 0 0; color: var(--muted); }
+    .site-switch { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px; }
+    .site-switch a, .site-switch span {
+      display: inline-flex; align-items: center; min-height: 40px; padding: 5px 10px;
+      border: 1px solid var(--border); border-radius: 8px; color: var(--green);
+      background: var(--white); text-decoration: none; font-weight: 700; font-size: .9rem;
+    }
+    .site-switch [aria-current], .site-switch a:hover { background: var(--tint); border-color: #a9c7b6; }
     .nav-shell {
       position: sticky;
       z-index: 2;
@@ -194,6 +201,10 @@
 </head>
 <body>
   <header class="hero wrap">
+    <div class="site-switch" role="navigation" aria-label="切换复习页面">
+      <span aria-current="page">考纲重点</span>
+      <a href="mock-exam.html">老师模拟题</a>
+    </div>
     <p class="course">现代通信网</p>
     <h1>考纲重点</h1>
     <p class="intro">按老师最新划定的范围复习。先做例题，再展开答案。</p>
@@ -218,12 +229,12 @@
       <div class="group">
         <h3>老师划的重点</h3>
         <div class="review-items">
-          <article class="review-item">
+          <article class="review-item" id="network-structure">
             <h4>通信网的垂直划分</h4>
             <p>按功能分三个部分。<strong>业务网</strong>提供电话、数据等业务。<strong>传送网</strong>提供传输通道。<strong>支撑网</strong>保障网络正常运行。</p>
             <p>支撑网再分为<strong>同步网、信令网、管理网</strong>。同步网负责时钟同步，信令网传送控制信息，管理网监测并管理网络。</p>
           </article>
-          <article class="review-item">
+          <article class="review-item" id="connections">
             <h4>面向连接、无连接、数据报与虚电路</h4>
             <ul>
               <li><strong>面向连接</strong>。先建立连接，再传输，完成后释放。例子有电路交换、分组交换中的虚电路，以及传输层的 TCP。</li>
@@ -233,7 +244,7 @@
             </ul>
             <p><strong>实电路与虚电路</strong>。两者都先建连。实电路为通信预留沿途的物理信道资源，例如传统电路交换电话的时隙。虚电路预先建立的是逻辑连接，分组可与其他流共享链路，例如 X.25 或 ATM 的虚电路。</p>
           </article>
-          <article class="review-item">
+          <article class="review-item" id="layering">
             <h4>分层结构｜协议、接口和 SAP</h4>
             <p><strong>协议</strong>是两端同一层的对等实体遵守的通信规则，例如两端的 TCP 按同一套规则确认数据。</p>
             <p><strong>接口</strong>规定同一设备上相邻层如何交互，下层通过接口为上层提供服务。<strong>SAP（服务访问点）</strong>是上层在这套接口上访问下层服务的逻辑位置。</p>
@@ -324,17 +335,17 @@
       <div class="group">
         <h3>老师划的重点</h3>
         <div class="review-items">
-          <article class="review-item">
+          <article class="review-item" id="window-notes">
             <h4>停等与滑动窗口｜判状态、算效率</h4>
             <p>停等一次只发一帧，等确认后再发。滑动窗口允许连续发多帧，收到累计确认后向前滑。按题目的 ACK 约定，区分<strong>已确认、已发未确认、还能发、窗口外暂不能发</strong>。序号有 <code>2<sup>k</sup></code> 个，用完后循环。</p>
             <p>设帧发送时延 <code>T = L/R</code>，单程传播为 <code>D</code>，窗口为 <code>W</code>。忽略 ACK 发送和处理时间时，<strong>停等效率 <code>U = T/(T+2D)</code>；窗口效率 <code>U = min(1, WT/(T+2D))</code></strong>。实际速率等于 <code>U × R</code>。</p>
           </article>
-          <article class="review-item">
+          <article class="review-item" id="crc-checksum">
             <h4>CRC 和互联网校验和｜先记用在哪一层</h4>
             <p><strong>CRC</strong>常用于数据链路层检错，例如以太网帧的 FCS。生成多项式为 <code>k</code> 阶，原数据补 <code>k</code> 个零后做模 2 除法，所得余数写成 <code>k</code> 位。接收端拿收到的整串验余数，非零表示检出差错。</p>
             <p><strong>互联网校验和</strong>用于 IPv4、TCP、UDP。IPv4 的校验和只保护 IP 首部；TCP、UDP 的计算覆盖伪首部、各自的首部和数据。算法是按 16 位相加、进位加回最低位、最后取反。</p>
           </article>
-          <article class="review-item">
+          <article class="review-item" id="routing-algorithms">
             <h4>路由计算二选一｜LS 或 DV（结合 RIP）</h4>
             <p><strong>LS</strong>用 Dijkstra，每轮从未确定的节点中选「从起点累计代价最小」的点，再更新其邻居，最后按前驱还原路径。</p>
             <p><strong>DV</strong>对每个目的比较「到邻居的代价＋邻居报来的距离」。RIP 只跟邻居交换到各目的网络的距离，收到通告后<strong>加 1 跳</strong>，<strong>16 跳不可达</strong>。原下一跳正是通告者时，要用它的新距离更新，即使变大；其他邻居报来的新路径更短才换。</p>
@@ -345,7 +356,7 @@
       <div class="group">
         <h3>例题与笔记</h3>
         <div class="review-items">
-          <article class="review-item">
+          <article class="review-item" id="frame-delimiting">
             <h4>三种帧定界方法</h4>
             <p><strong>出处</strong>为原 PPT 第 <strong>4–6</strong> 页、合订版第 <strong>204–206</strong> 页。</p>
             <ul>
@@ -477,7 +488,7 @@
               </div>
             </details>
           </article>
-          <article class="review-item">
+          <article class="review-item" id="rip-practice">
             <h4>DV × RIP｜练一次完整路由表更新</h4>
             <p>A 收到邻居 C 的通告。对照旧表，写出 A 更新后的距离和下一跳。课程例题见合订版第 559–560 页。</p>
             <div class="table-wrap">
@@ -515,7 +526,7 @@
             <h4>IEEE 802 参考模型｜LLC 和 MAC</h4>
             <p><strong>LLC（逻辑链路控制）和 MAC（介质访问控制）都在数据链路层。</strong> LLC 在上，提供逻辑链路服务；MAC 在下，负责 MAC 帧和共享介质的访问。物理层负责传输比特流。</p>
           </article>
-          <article class="review-item">
+          <article class="review-item" id="csma-cd">
             <h4>CSMA/CD｜会不会检测到冲突</h4>
             <p>共享半双工以太网里，假设最大单程传播时延为 <code>τ</code>。<strong>争用期是 <code>2τ</code></strong>，最坏情况下帧发送时间要满足 <code>L/R ≥ 2τ</code>，因此理论最短帧长 <code>L<sub>min</sub> = R × 2τ</code>。</p>
             <p><strong>题目明确两站同时发送</strong>时，对方信号经过单程传播时延 <code>D</code> 就到达本端。若 <code>D &lt; L/R</code>，两端都还在发送，能检测到碰撞。题目问「保证最坏情况」才用往返时延。</p>
@@ -579,12 +590,12 @@
       <div class="group">
         <h3>简答速记</h3>
         <div class="review-items">
-          <article class="review-item">
+          <article class="review-item" id="broadcast-domains">
             <h4>冲突域与广播域</h4>
             <p><strong>冲突域</strong>看「谁一起发会撞」。半双工下，共用 Hub 的设备处于同一冲突域。交换机把各端口连接的网段隔开。</p>
             <p><strong>广播域</strong>看「一条广播谁能收到」。广播可以经过同一 VLAN 中的多个交换机，遇到路由器或 VLAN 边界就停。</p>
           </article>
-          <article class="review-item">
+          <article class="review-item" id="ethernet-switching">
             <h4>交换式以太网</h4>
             <ul>
               <li><strong>优点</strong>。各端口独享链路带宽，隔离冲突域，支持全双工和多对主机并行通信。共享式以太网用 Hub，各站共用带宽。</li>
@@ -638,7 +649,7 @@
             </details>
             <p class="source">见第五章第二讲第 11–27 页。TTL 在原课件第 21 页，合订版第 444 页。</p>
           </article>
-          <article class="review-item">
+          <article class="review-item" id="ip-addressing">
             <h4>网络层与 IP 编址</h4>
             <p>网络层用 IP 地址标识接口，把分组从源网络送到目的网络。<strong>路由选择</strong>决定路线，<strong>转发</strong>是路由器查表后把当前分组交给下一跳。</p>
             <p>IPv4 共 32 位。分类编址的 A、B、C 类默认前缀分别是 <code>/8</code>、<code>/16</code>、<code>/24</code>。CIDR 用 <code>地址/前缀长度</code>表示地址块，例如 <code>/20</code> 表示前 20 位是网络前缀。</p>
@@ -729,7 +740,7 @@
       </header>
       <div class="group">
         <div class="review-items">
-          <article class="review-item">
+          <article class="review-item" id="xdsl">
             <h4>xDSL 分类</h4>
             <p>xDSL 是利用铜质电话双绞线提供数字接入的一组技术，<code>x</code> 代表不同类型。</p>
             <details data-answer>
@@ -758,7 +769,7 @@
       </header>
       <div class="group">
         <div class="review-items">
-          <article class="review-item">
+          <article class="review-item" id="network-convergence">
             <h4>网络融合的概念与内容</h4>
             <p>原先分离的网络和业务逐步演进到统一网络，在同一网络上提供多种综合业务。</p>
             <details data-answer>
@@ -799,7 +810,7 @@
       </header>
       <div class="group">
         <div class="review-items">
-          <article class="review-item">
+          <article class="review-item" id="sdn-basics">
             <h4>SDN 概念、特征与接口</h4>
             <p>SDN 是软件定义网络。控制器决定网络怎么走，交换机按流表转发。</p>
             <ul>
@@ -837,7 +848,7 @@
     </section>
   </main>
   <script>
-    const chapterLinks = document.querySelectorAll('nav a');
+    const chapterLinks = document.querySelectorAll('.nav-shell nav a');
     function markChapter() {
       const target = document.getElementById(location.hash.slice(1));
       const id = target?.closest('.chapter')?.id ?? 'chapter-1';
